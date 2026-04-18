@@ -1,53 +1,66 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+export const Brand = {
+  terracotta: '#C4513A',
+  terracottaDeep: '#A03323',
+  sand: '#F5EDD6',
+  sandDim: 'rgba(245, 237, 214, 0.08)',
+  sage: '#7A9E7E',
+  sageDim: 'rgba(122, 158, 126, 0.18)',
+  ink: '#1A1A1A',
+  muted: '#8A8475',
+  muted2: '#B5AE9F',
+} as const;
+
+const tintColorLight = Brand.terracotta;
+const tintColorDark = Brand.sand;
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: Brand.ink,
+    background: '#FFFFFF',
+    surface: Brand.sand,
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: Brand.muted,
+    tabIconDefault: Brand.muted,
     tabIconSelected: tintColorLight,
+    border: 'rgba(26, 26, 26, 0.08)',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: Brand.sand,
+    background: '#111210',
+    surface: '#1C1E1B',
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    icon: Brand.muted2,
+    tabIconDefault: Brand.muted2,
+    tabIconSelected: Brand.terracotta,
+    border: 'rgba(245, 237, 214, 0.08)',
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    display: 'PlayfairDisplay_900Black',
+    displayBold: 'PlayfairDisplay_700Bold',
+    body: 'Inter_400Regular',
+    bodyMedium: 'Inter_500Medium',
+    bodySemiBold: 'Inter_600SemiBold',
+    bodyBold: 'Inter_700Bold',
   },
   default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    display: 'PlayfairDisplay_900Black',
+    displayBold: 'PlayfairDisplay_700Bold',
+    body: 'Inter_400Regular',
+    bodyMedium: 'Inter_500Medium',
+    bodySemiBold: 'Inter_600SemiBold',
+    bodyBold: 'Inter_700Bold',
   },
   web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
+    display: "'Playfair Display', Georgia, serif",
+    displayBold: "'Playfair Display', Georgia, serif",
+    body: "Inter, system-ui, sans-serif",
+    bodyMedium: "Inter, system-ui, sans-serif",
+    bodySemiBold: "Inter, system-ui, sans-serif",
+    bodyBold: "Inter, system-ui, sans-serif",
   },
 });

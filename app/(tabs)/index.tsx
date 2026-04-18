@@ -1,98 +1,140 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { Brand, Fonts } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const scheme = useColorScheme();
+  const isDark = scheme === 'dark';
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+  return (
+    <ScrollView
+      style={[styles.root, { backgroundColor: isDark ? '#111210' : '#FFFFFF' }]}
+      contentContainerStyle={{ paddingTop: insets.top + 24, paddingBottom: 48 }}
+    >
+      <View style={styles.masthead}>
+        <View style={styles.wordmarkRow}>
+          <Text style={[styles.wordmark, { color: isDark ? Brand.sand : Brand.ink }]}>Rub</Text>
+          <View style={styles.dot} />
+          <Text style={[styles.wordmark, { color: isDark ? Brand.sand : Brand.ink }]}>Ratings</Text>
+        </View>
+        <Text style={[styles.tagline, { color: isDark ? Brand.muted2 : Brand.muted }]}>
+          Find your next favourite
+        </Text>
+      </View>
+
+      <View style={styles.ctaStack}>
+        <Pressable
+          style={({ pressed }) => [
+            styles.ctaPrimary,
+            pressed && { opacity: 0.85 },
+          ]}
+          onPress={() => router.push('/(tabs)/explore')}
+        >
+          <Text style={styles.ctaPrimaryLabel}>Nearby venues</Text>
+          <Text style={styles.ctaPrimarySub}>See massage and wellness near you</Text>
+        </Pressable>
+
+        <Pressable
+          style={({ pressed }) => [
+            styles.ctaSecondary,
+            isDark && { backgroundColor: '#1C1E1B', borderColor: 'rgba(245,237,214,0.12)' },
+            pressed && { opacity: 0.75 },
+          ]}
+          onPress={() => router.push('/(tabs)/explore')}
+        >
+          <Text style={[styles.ctaSecondaryLabel, { color: isDark ? Brand.sand : Brand.ink }]}>
+            Browse by suburb
+          </Text>
+        </Pressable>
+      </View>
+
+      <View style={styles.pitch}>
+        <Text style={[styles.pitchTitle, { color: isDark ? Brand.sand : Brand.ink }]}>
+          Australia&rsquo;s consumer-first wellness directory
+        </Text>
+        <Text style={[styles.pitchBody, { color: isDark ? Brand.muted2 : Brand.muted }]}>
+          Honest reviews, transparent pricing, and suburb-level search across thai, remedial,
+          pregnancy, deep tissue, and more.
+        </Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  root: { flex: 1 },
+  masthead: {
+    paddingHorizontal: 24,
+    paddingBottom: 36,
+    alignItems: 'flex-start',
   },
-  stepContainer: {
-    gap: 8,
+  wordmarkRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
+  wordmark: {
+    fontFamily: Fonts?.display,
+    fontSize: 40,
+    lineHeight: 44,
+    letterSpacing: -0.5,
+  },
+  dot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Brand.sage,
+    marginHorizontal: 10,
+  },
+  tagline: {
+    fontFamily: Fonts?.body,
+    fontSize: 15,
+    letterSpacing: 0.2,
+  },
+  ctaStack: { paddingHorizontal: 24, gap: 12 },
+  ctaPrimary: {
+    backgroundColor: Brand.terracotta,
+    borderRadius: 14,
+    paddingVertical: 18,
+    paddingHorizontal: 20,
+  },
+  ctaPrimaryLabel: {
+    fontFamily: Fonts?.bodyBold,
+    fontSize: 17,
+    color: Brand.sand,
+    marginBottom: 4,
+  },
+  ctaPrimarySub: {
+    fontFamily: Fonts?.body,
+    fontSize: 13,
+    color: 'rgba(245,237,214,0.78)',
+  },
+  ctaSecondary: {
+    backgroundColor: Brand.sand,
+    borderColor: 'rgba(26,26,26,0.08)',
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+  },
+  ctaSecondaryLabel: {
+    fontFamily: Fonts?.bodySemiBold,
+    fontSize: 15,
+  },
+  pitch: {
+    paddingHorizontal: 24,
+    paddingTop: 40,
+  },
+  pitchTitle: {
+    fontFamily: Fonts?.displayBold,
+    fontSize: 22,
+    lineHeight: 28,
     marginBottom: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  pitchBody: {
+    fontFamily: Fonts?.body,
+    fontSize: 14,
+    lineHeight: 21,
   },
 });
