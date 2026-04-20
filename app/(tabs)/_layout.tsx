@@ -31,6 +31,15 @@ export default function TabLayout() {
         options={{
           title: 'Venues',
           tabBarIcon: ({ color }) => (
+            <IconSymbol size={26} name="list.bullet" color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="map"
+        options={{
+          title: 'Map',
+          tabBarIcon: ({ color }) => (
             <IconSymbol size={26} name="mappin.and.ellipse" color={color} />
           ),
         }}

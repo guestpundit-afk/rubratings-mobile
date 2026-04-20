@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Expo Go QR — rubratings-mobile</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #1A1A1A; color: #F5EDD6; display: flex; flex-direction: column; align-items: center; padding: 40px; }
+    h1 { color: #C4513A; margin-bottom: 4px; }
+    .url { font-family: monospace; font-size: 18px; background: #2a2a2a; padding: 8px 16px; border-radius: 6px; margin: 12px 0 24px; }
+    .qr { background: white; padding: 24px; border-radius: 12px; }
+    ol { max-width: 520px; line-height: 1.6; }
+    code { background: #2a2a2a; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Rub Ratings — Expo Go</h1>
+  <div class="url">exp://192.168.1.100:8082</div>
+  <div class="qr">
+    <img alt="Expo Go QR"
+         src="https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=exp%3A%2F%2F192.168.1.100%3A8082" />
+  </div>
+  <ol>
+    <li>Install <b>Expo Go</b> from App Store or Play Store.</li>
+    <li>Connect your phone to the same Wi-Fi as this PC (<code>192.168.1.x</code>).</li>
+    <li><b>Android</b>: open Expo Go → "Scan QR code" → point at this screen.</li>
+    <li><b>iOS</b>: open the Camera app → scan the QR → tap the Expo Go banner.</li>
+  </ol>
+</body>
+</html>

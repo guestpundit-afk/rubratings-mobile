@@ -17,6 +17,10 @@ const MAPPING = {
   'house.fill': 'home',
   'paperplane.fill': 'send',
   'mappin.and.ellipse': 'place',
+  'list.bullet': 'format-list-bulleted',
+  'location.fill': 'my-location',
+  'xmark': 'close',
+  'star.fill': 'star',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
 } as IconMapping;
